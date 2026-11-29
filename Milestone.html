@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCRSC Reaccreditation Alignment &amp; Prep — July 2029</title>
+  <style>
+    :root {
+      --bg-page: #f5f7fa;
+      --bg-sheet: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-header: #182b49;
+      --text-primary: #161c24;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --accent-blue: #1d4ed8;
+      --accent-gold: #9a6b15;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .toolbar {
+      max-width: 1080px;
+      margin: 0 auto 1.25rem;
+      background: var(--bg-sheet);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.85rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--bg-header);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button, .file-label {
+      background-color: var(--bg-header);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+    }
+
+    button:hover, .file-label:hover {
+      background-color: #0f1d33;
+    }
+
+    button.secondary, .file-label.secondary {
+      background-color: #e2e8f0;
+      color: var(--text-primary);
+      border: 1px solid #94a3b8;
+    }
+
+    button.secondary:hover, .file-label.secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .status-msg {
+      width: 100%;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .sheet {
+      max-width: 1080px;
+      margin: 0 auto 1.5rem;
+      background: var(--bg-sheet);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--bg-header);
+      border-radius: 6px;
+      padding: 1.75rem 2rem;
+    }
+
+    .accred-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.55rem;
+      color: var(--bg-header);
+    }
+
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    h2 {
+      margin: 1.5rem 0 0.75rem;
+      font-size: 1.15rem;
+      color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.4rem;
+    }
+
+    .official-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--bg-header);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .official-box p {
+      margin: 0 0 0.85rem;
+    }
+
+    .official-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .milestone-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .milestone-date {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-gold);
+    }
+
+    .milestone-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--bg-header);
+      margin: 0.15rem 0;
+    }
+
+    .milestone-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 0.7rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    thead th {
+      background-color: var(--bg-header);
+      color: #ffffff;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .site-name {
+      font-weight: 700;
+      color: var(--bg-header);
+    }
+
+    .site-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-top: 0.15rem;
+    }
+
+    select.form-select, input.form-input, textarea.form-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+      padding: 0.35rem 0.45rem;
+    }
+
+    select.form-select:focus, input.form-input:focus, textarea.form-textarea:focus {
+      outline: 2px solid var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    textarea.form-textarea {
+      min-height: 58px;
+      resize: vertical;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 10pt;
+      }
+
+      .toolbar, .status-msg {
+        display: none !important;
+      }
+
+      .sheet {
+        max-width: 100%;
+        margin: 0;
+        padding: 0.25in;
+        border: none;
+        border-top: 3px solid #182b49;
+        border-radius: 0;
+      }
+
+      tr, .milestone-card, .official-box, .checklist li {
+        break-inside: avoid;
+      }
+
+      select.form-select, input.form-input, textarea.form-textarea {
+        border: none;
+        border-bottom: 1px solid #cbd5e1;
+        border-radius: 0;
+        padding: 0.1rem 0.15rem;
+        background: transparent;
+      }
+
+      textarea.form-textarea {
+        min-height: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">NCRSC Four-Site Reaccreditation Alignment (July 15, 2029 Target)</div>
+    <div class="toolbar-actions">
+      <button type="button" onclick="window.print()">Print / Save PDF</button>
+      <button type="button" class="secondary" onclick="exportJSON()">Export JSON</button>
+      <label class="file-label secondary" for="importJsonInput">Import JSON</label>
+      <input type="file" id="importJsonInput" accept=".json,application/json" onchange="importJSON(event)" />
+      <button type="button" class="secondary" onclick="clearForm()">Reset Fields</button>
+    </div>
+    <div class="status-msg" id="statusMessage" aria-live="polite"></div>
+  </div>
+
+  <main class="sheet">
+    <div class="accred-tag">National Capital Region Simulation Consortium (NCRSC)</div>
+    <h1>Reaccreditation Alignment &amp; Readiness Plan</h1>
+    <p class="subtitle">
+      Target Application Due Date: <strong>July 15, 2029</strong> &bull; Accreditation Expiration: <strong>December 2029</strong>
+    </p>
+
+    <div class="milestone-strip">
+      <div class="milestone-card">
+        <div class="milestone-date">2026 – 2028</div>
+        <div class="milestone-title">Four-Site Alignment &amp; Prep</div>
+        <p class="milestone-desc">Standardize org charts, biosketches, evidence, and mission/vision alignment across all four sites.</p>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-date">January 2029</div>
+        <div class="milestone-title">Reaccreditation Survey</div>
+        <p class="milestone-desc">Issued by SSH Director of Accreditation; survey questions go to Kristyn Gadlage.</p>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-date">NLT July 15, 2029</div>
+        <div class="milestone-title">Portal Submission Due</div>
+        <p class="milestone-desc">Submit full reaccreditation package via the SSH online submission portal.</p>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-date">Post-Survey / Dec 2029</div>
+        <div class="milestone-title">Review Format &amp; Expiration</div>
+        <p class="milestone-desc">SSH determines virtual review vs. on-site visit; current cycle expires December 2029.</p>
+      </div>
+    </div>
+
+    <h2>Reaccreditation Guidance</h2>
+    <div class="official-box">
+      <p>
+        Programs that are currently accredited will receive a survey from the Director of Accreditation in January of the year in which their accreditation is set to expire.
+      </p>
+      <p>
+        Completing and submitting the survey will help the SSH Accreditation Council determine whether a Program is eligible for a virtual review, or if an on-site visit is necessary. For any questions related to the survey, contact Kristyn Gadlage. The process of applying for reaccreditation is completed through our online application submission portal, and the application is due on July 15th of the year in which your Program’s accreditation is set to expire. We strongly encourage all reaccreditation applicants to review the SSH Accreditation Standards as well as the corresponding Companion Documents prior to starting the application process.
+      </p>
+    </div>
+
+    <h2>Four-Site Alignment Matrix</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">NCRSC Site</th>
+          <th style="width: 16%;">Alignment Status</th>
+          <th style="width: 22%;">Site Lead / POC</th>
+          <th style="width: 40%;">Key Alignment &amp; Evidence Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="site-name">USUHS</span>
+            <span class="site-sub">Val G. Hemming Simulation Center (SIMCEN)</span>
+          </td>
+          <td>
+            <select class="form-select" data-field="usuhs_status">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Aligned">Aligned</option>
+              <option value="Verified">Verified</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" class="form-input" data-field="usuhs_poc" placeholder="Site lead &amp; contact" />
+          </td>
+          <td>
+            <textarea class="form-textarea" data-field="usuhs_notes" placeholder="Org chart match, staff biosketches, standards &amp; companion doc gaps..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="site-name">WRNMMC</span>
+            <span class="site-sub">Simulation Department</span>
+          </td>
+          <td>
+            <select class="form-select" data-field="wrnmmc_status">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Aligned">Aligned</option>
+              <option value="Verified">Verified</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" class="form-input" data-field="wrnmmc_poc" placeholder="Site lead &amp; contact" />
+          </td>
+          <td>
+            <textarea class="form-textarea" data-field="wrnmmc_notes" placeholder="Org chart match, staff biosketches, standards &amp; companion doc gaps..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="site-name">ATAMMC</span>
+            <span class="site-sub">Simulation Department</span>
+          </td>
+          <td>
+            <select class="form-select" data-field="atammc_status">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Aligned">Aligned</option>
+              <option value="Verified">Verified</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" class="form-input" data-field="atammc_poc" placeholder="Site lead &amp; contact" />
+          </td>
+          <td>
+            <textarea class="form-textarea" data-field="atammc_notes" placeholder="Org chart match, staff biosketches, standards &amp; companion doc gaps..."></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="site-name">MGMCS</span>
+            <span class="site-sub">Andrews Medical Group — Education &amp; Training</span>
+          </td>
+          <td>
+            <select class="form-select" data-field="mgmcs_status">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Aligned">Aligned</option>
+              <option value="Verified">Verified</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" class="form-input" data-field="mgmcs_poc" placeholder="Site lead &amp; contact" />
+          </td>
+          <td>
+            <textarea class="form-textarea" data-field="mgmcs_notes" placeholder="Org chart match, staff biosketches, standards &amp; companion doc gaps..."></textarea>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Shared Readiness Checklist</h2>
+    <ul class="checklist">
+      <li>
+        <input type="checkbox" data-field="chk_standards" />
+        <span>Review current SSH Accreditation Standards and corresponding Companion Documents across all four sites.</span>
+      </li>
+      <li>
+        <input type="checkbox" data-field="chk_orgcharts" />
+        <span>Verify consistent naming and titles/positions across organizational charts and staff biosketches for all four sites.</span>
+      </li>
+      <li>
+        <input type="checkbox" data-field="chk_biosketches" />
+        <span>Collect and update SSH biosketches for all program staff members across USUHS, WRNMMC, ATAMMC, and MGMCS.</span>
+      </li>
+      <li>
+        <input type="checkbox" data-field="chk_survey" />
+        <span>Track January 2029 reaccreditation survey from the SSH Director of Accreditation (POC for survey questions: Kristyn Gadlage) and prepare virtual vs. on-site review readiness.</span>
+      </li>
+      <li>
+        <input type="checkbox" data-field="chk_portal" />
+        <span>Complete and submit the reaccreditation application in the online submission portal NLT July 15, 2029 ahead of the December 2029 expiration.</span>
+      </li>
+    </ul>
+  </main>
+
+  <script>
+    function getFormData() {
+      const data = {
+        document: "NCRSC Reaccreditation Alignment & Prep (July 2029)",
+        exportedAt: new Date().toISOString(),
+        fields: {}
+      };
+      document.querySelectorAll("[data-field]").forEach((el) => {
+        const key = el.getAttribute("data-field");
+        data.fields[key] = el.type === "checkbox" ? el.checked : el.value;
+      });
+      return data;
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById("statusMessage");
+      if (el) el.textContent = msg;
+    }
+
+    function exportJSON() {
+      const payload = getFormData();
+      const stamp = new Date().toISOString().slice(0, 10);
+      const filename = `ncrsc_reaccreditation_2029_${stamp}.json`;
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json"
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      setStatus(`Exported ${filename}`);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const fieldsObj = parsed && parsed.fields ? parsed.fields : parsed;
+
+          if (!fieldsObj || typeof fieldsObj !== "object") {
+            setStatus("Invalid JSON structure.");
+            return;
+          }
+
+          let count = 0;
+          document.querySelectorAll("[data-field]").forEach((el) => {
+            const key = el.getAttribute("data-field");
+            if (Object.prototype.hasOwnProperty.call(fieldsObj, key)) {
+              if (el.type === "checkbox") {
+                el.checked = Boolean(fieldsObj[key]);
+              } else {
+                el.value = fieldsObj[key] != null ? String(fieldsObj[key]) : "";
+              }
+              count++;
+            }
+          });
+          setStatus(`Imported ${count} field(s) from ${file.name}`);
+        } catch (err) {
+          setStatus("Could not parse JSON file.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearForm() {
+      document.querySelectorAll("[data-field]").forEach((el) => {
+        if (el.type === "checkbox") {
+          el.checked = false;
+        } else if (el.tagName === "SELECT") {
+          el.selectedIndex = 0;
+        } else {
+          el.value = "";
+        }
+      });
+      setStatus("Reset all fields.");
+    }
+  </script>
+</body>
+</html>
